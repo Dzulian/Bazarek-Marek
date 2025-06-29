@@ -1,0 +1,16 @@
+
+:root {
+  --dark-color: #334b5f;
+  --light-color: #9ba7b5;
+}
+body {
+  font-family: 'Inter',Montserrat , sans-serif;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+
+/* You can add global styles to this file, and also import other style files */

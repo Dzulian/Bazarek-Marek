@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+#locateBtnContainer{
+  position: absolute;
+  top: 81px;
+  left: 19px;
+  z-index: 1000;
+}

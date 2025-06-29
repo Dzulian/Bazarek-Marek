@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<div class="search-panel">
+  <h1>Polski Brand</h1>
+  <img src="assets/polska.jpg" alt="Polska" class="flaga"/>
+  <input
+    type="text"
+    placeholder="Szukaj kategorii..."
+    [(ngModel)]="searchText"
+    (ngModelChange)="onSearchChange()"
+  />
+  <button class="lupa-btn ">
+    <img src="assets/lupa.webp" alt="Szukaj"/>
+  </button>
+  <button (click)="goToMap()">Zobacz mapę</button>
+</div>
+
+<div class="categories">
+  <div
+    class="category"
+    *ngFor="let cat of filteredCategories"
+    (click)="onCategoryClick(cat)"
+    [ngClass]="{'selected': selectedCategory === cat}"
+    type="button"
+  >
+    <img [src]="cat.image" [alt]="cat.name"/>
+    <div class="category-name">{{ cat.name }}</div>
+  </div>
+</div>
+
+<div class="footer flex flex-col items-center justify-center py-6">
+  <h1 class="header">FirmyComponent</h1>
+  <ol *ngIf="filteredCompanies.length > 0">
+    <li *ngFor="let company of filteredCompanies">
+      {{ company.name }}
+    </li>
+  </ol>
+  <div *ngIf="filteredCompanies.length === 0" class="text-gray-400 text-sm">
+    Wybierz kategorię lub wpisz jej nazwę, aby zobaczyć firmy.
+  </div>
+</div>

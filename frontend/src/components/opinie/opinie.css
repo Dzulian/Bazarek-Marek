@@ -1,0 +1,119 @@
+:root {
+  --dark-color: #334b5f;
+  --light-color: #9ba7b5;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f5f5;
+  padding: 20px 0;
+}
+
+.logo-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  margin: 0 auto 20px auto;
+}
+
+.header {
+  font-family: Montserrat, sans-serif;
+  margin: 24px 8px 0 0;
+  font-weight: 400;
+  white-space: nowrap;
+  text-shadow: 0 4px 16px rgba(23, 23, 23, 0.47);
+}
+
+.header:hover {
+  color: #5a7cff;
+}
+
+h2, h3 {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #222;
+  letter-spacing: 0.5px;
+}
+
+.opinie-container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #0001;
+}
+
+
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.stars {
+  display: inline-block;
+}
+
+.star {
+  font-size: 1.5em;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-right: 2px;
+}
+
+.star.selected {
+  color: var(--dark-color);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  background: var(--dark-color);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button[type="submit"]:disabled {
+  background: var(--light-color);
+  cursor: not-allowed;
+}
+
+.opinie-list {
+  margin-top: 92px;
+}
+
+.opinia {
+  border-top: 1px solid #eee;
+  padding: 12px 0;
+  color: #334b5f;
+}
+
+.komentarz {
+  margin-top: 6px;
+  font-style: italic;
+  color: #444;
+}
