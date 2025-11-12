@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ReviewsService, Review } from '../services/reviews.service';
+import {Component, OnInit} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {CommonModule} from '@angular/common';
+import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ReviewsService, Review} from '../services/reviews.service';
 
 @Component({
   selector: 'app-opinie',
@@ -27,7 +27,8 @@ export class OpinieComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private reviewsService: ReviewsService
-  ) {}
+  ) {
+  }
 
   ngOnInit() {
     this.route.paramMap.subscribe(p => {
