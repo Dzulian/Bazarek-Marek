@@ -1,14 +1,15 @@
-import {Component, ElementRef, AfterViewInit, HostListener} from '@angular/core';
+import { Component, AfterViewInit, HostListener } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import * as L from 'leaflet';
 
 @Component({
   selector: 'app-google-map',
   templateUrl: './component.html',
   standalone: true,
-  styleUrls: ['./component.css']
+  styleUrls: ['./component.css'],
+  imports: [RouterLink]
 })
 export class GoogleMapComponent implements AfterViewInit {
-
   private blueIcon = L.icon({
     iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
     shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
@@ -46,16 +47,12 @@ export class GoogleMapComponent implements AfterViewInit {
       L.marker([loc.lat, loc.lng], { icon: this.blueIcon }).addTo(this.map).bindPopup(loc.title);
     });
 
-    setTimeout(() => {
-      this.map.invalidateSize();
-    }, 0);
+    setTimeout(() => this.map.invalidateSize(), 0);
   }
 
   @HostListener('window:resize')
   onResize() {
-    if (this.map) {
-      this.map.invalidateSize();
-    }
+    if (this.map) this.map.invalidateSize();
   }
 
   locateMe() {
@@ -68,17 +65,11 @@ export class GoogleMapComponent implements AfterViewInit {
       (position) => {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
-
         this.map.setView([lat, lng], 13);
-
-        L.marker([lat, lng], {
-          icon: this.redIcon
-        }).addTo(this.map).bindPopup('Jesteś tutaj').openPopup();
+        L.marker([lat, lng], { icon: this.redIcon })
+          .addTo(this.map).bindPopup('Jesteś tutaj').openPopup();
       },
-      (error) => {
-        alert('Nie udało się pobrać lokalizacji: ' + error.message);
-      }
+      (error) => alert('Nie udało się pobrać lokalizacji: ' + error.message)
     );
   }
-
 }

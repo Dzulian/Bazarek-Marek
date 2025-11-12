@@ -12,6 +12,7 @@ body {
   display: block;
   text-decoration: none;
   text-align: center;
+  font-size: 20px;
   margin: 0 auto 40px auto;
 }
 .company-rating {

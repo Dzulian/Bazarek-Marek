@@ -1,3 +1,22 @@
+.header {
+  font-family: Montserrat, sans-serif;
+  margin: 24px 8px 0 0;
+  font-weight: 400;
+  white-space: nowrap;
+  text-shadow: 0 4px 16px rgba(23, 23, 23, 0.47);
+}
+
+.header:hover {
+  color: #5a7cff;
+}
+
+.logo-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  margin: 0 auto 40px auto;
+}
+
 :host {
     display: block;
     height: 80vh;

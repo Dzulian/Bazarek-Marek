@@ -1,0 +1,39 @@
+<a routerLink= "/" class="logo-link">
+  <h2 class="header">bazarek marek</h2>
+</a>
+
+<section class="opinie-container">
+  <h2>Opinie</h2>
+
+  <form (ngSubmit)="submit()" #f="ngForm" class="grid gap-2" novalidate>
+    <input name="author" [(ngModel)]="author" placeholder="Autor" required maxlength="80"/>
+    <select name="rating" [(ngModel)]="rating" required>
+      <option [ngValue]="5">5</option>
+      <option [ngValue]="4">4</option>
+      <option [ngValue]="3">3</option>
+      <option [ngValue]="2">2</option>
+      <option [ngValue]="1">1</option>
+    </select>
+
+    <textarea
+      name="comment" [(ngModel)]="comment"
+      placeholder="Komentarz" rows="3" required maxlength="1000">
+    </textarea>
+
+    <button type="submit" [disabled]="f.invalid || pending">Dodaj opinię</button>
+  </form>
+
+  <p *ngIf="loading">Ładowanie…</p>
+  <p *ngIf="error" style="color:crimson">{{ error }}</p>
+
+  <ul class="opinie-list" *ngIf="!loading && reviews?.length; else empty">
+    <li *ngFor="let r of reviews" class="opinia">
+      <strong>{{ r.author }}</strong> — {{ r.rating }}/5
+      <div class="komentarz">{{ r.comment }}</div>
+      <div class="text-xs text-gray-500">{{ r.created_at | date:'short' }}</div>
+    </li>
+  </ul>
+  <ng-template #empty>
+    <div class="opinia">Brak opinii.</div>
+  </ng-template>
+</section>

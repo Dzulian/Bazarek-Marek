@@ -1,18 +1,21 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css'],
-  imports: [CommonModule, FormsModule, RouterModule]
+  imports: [CommonModule, FormsModule, RouterLink]
 })
 export class HomeComponent {
   constructor(private router: Router) {}
+
   searchText: string = '';
+
   categories = [
     {name: 'Tekstylia', image: 'assets/tekstylia.png'},
     {name: 'Rękodzieło', image: 'assets/rękodzieło.webp'},
@@ -29,53 +32,47 @@ export class HomeComponent {
     {name: 'Rośliny', image: 'assets/rękodzieło.webp'},
     {name: 'Świece i zapachy', image: 'assets/meble.png'},
     {name: 'Zabawki edukacyjne', image: 'assets/zabawki.png'},
-    {name: 'Papeteria', image: 'assets/meble.png'},
-    {name: 'Akcesoria domowe', image: 'assets/tekstylia.png'},
-    {name: 'Rośliny', image: 'assets/rękodzieło.webp'},
-    {name: 'Świece i zapachy', image: 'assets/meble.png'},
-    {name: 'Zabawki edukacyjne', image: 'assets/zabawki.png'},
     {name: 'Papeteria', image: 'assets/meble.png'}
-
   ];
 
   companies = [
-    { name: 'TekstyliaPol', category: 'Tekstylia' },
-    { name: 'ArtRękodzieło', category: 'Rękodzieło' },
-    { name: 'MebleMax', category: 'Meble' },
-    { name: 'Zabawkolandia', category: 'Zabawki' },
-    { name: 'EkoKosmetyki', category: 'Naturalne kosmetyki' },
-    { name: 'Polska Smakuje', category: 'Polska żywność' },
-
+    { id: '1', name: 'TekstyliaPol', category: 'Tekstylia' },
+    { id: '2', name: 'ArtRękodzieło', category: 'Rękodzieło' },
+    { id: '3', name: 'MebleMax', category: 'Meble' },
+    { id: '4', name: 'Zabawkolandia', category: 'Zabawki' },
+    { id: '5', name: 'EkoKosmetyki', category: 'Naturalne kosmetyki' },
+    { id: '6', name: 'Polska Smakuje', category: 'Polska żywność' }
   ];
 
   selectedCategory: any = null;
   filteredCompanies: any[] = [];
 
-  // Filtrowanie kategorii
   get filteredCategories() {
     return this.categories.filter(cat =>
       cat.name.toLowerCase().includes(this.searchText.toLowerCase())
     );
   }
 
+  // NAWIGACJA
   goToMap() {
     this.router.navigate(['/map']);
   }
 
-  // Po kliknięciu w kategorię
-  onCategoryClick(cat: any) {
-    this.selectedCategory = cat;
-    this.filterCompanies(cat.name);
+  goToFirms() {
+    this.router.navigate(['/firmy']);
   }
 
-  // Filtrowanie firm po nazwie kategorii
+  // Logika filtrowania
+  onCategoryClick(cat: any) {
+    this.router.navigate(['/firmy'], { queryParams: { category: cat.name } });
+  }
+
   filterCompanies(categoryName: string) {
     this.filteredCompanies = this.companies.filter(
       company => company.category.toLowerCase() === categoryName.toLowerCase()
     );
   }
 
-  // Filtrowanie firm po wpisaniu w wyszukiwarkę
   onSearchChange() {
     if (this.searchText.trim() !== '') {
       this.filterCompanies(this.searchText);
@@ -84,11 +81,6 @@ export class HomeComponent {
     }
   }
 
-  onRightButtonClick() {
-    alert("To będzie później")
-  }
-
-  onLeftButtonClick() {
-    alert("To będzie później :)")
-  }
+  onRightButtonClick() { alert('To będzie później'); }
+  onLeftButtonClick()  { alert('To będzie później :)'); }
 }

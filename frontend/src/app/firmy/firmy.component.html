@@ -1,0 +1,24 @@
+<a routerLink="/" class="logo-link header-hover">
+  <h2 class="header">bazarek marek</h2>
+</a>
+
+<div class="filter-bar" *ngIf="activeCategory">
+  <span>Filtr: {{ activeCategory }}</span>
+  <button type="button" (click)="clearFilter()">Wyczyść</button>
+</div>
+
+<div class="companies-list">
+  <div class="company-card" *ngFor="let company of filtered">
+    <img [src]="company.logo" [alt]="company.name" class="company-logo"/>
+    <div class="company-info">
+      <h4>{{ company.name }}</h4>
+      <p>{{ company.description }}</p>
+      <div class="company-rating">
+        <ng-container *ngFor="let star of [1,2,3,4,5]; let s = index">
+          <span [class.filled]="s < company.rating">&#9733;</span>
+        </ng-container>
+      </div>
+      <a [routerLink]="['/firmy', company.id, 'opinie']" class="opinie-link">Opinie</a>
+    </div>
+  </div>
+</div>

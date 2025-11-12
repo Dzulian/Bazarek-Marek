@@ -1,0 +1,48 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+<h1 class="header">bazarek marek</h1>
+
+<div class="search-panel">
+  <input
+    type="text"
+    placeholder="Szukaj kategorii..."
+    [(ngModel)]="searchText"
+    (ngModelChange)="onSearchChange()"
+  />
+  <button class="lupa-btn">
+    <img src="assets/lupa.webp" alt="Szukaj"/>
+  </button>
+
+  <!-- PRZYCISK DO MAPY -->
+  <button class="mapa-btn" (click)="goToMap()" aria-label="Przejdź do mapy">
+    <img src="assets/polska.jpg" alt="Polska" class="flaga"/>
+  </button>
+
+  <!-- PRZYCISK DO FIRM -->
+  <button class="firmy-btn" (click)="goToFirms()" aria-label="Przejdź do listy firm">
+    <img src="assets/polskieFirmy.png" alt="Polskie firmy" class="firmy"/>
+  </button>
+</div>
+
+<div class="categories-row">
+  <button class="arrow-btn" (click)="onLeftButtonClick()">
+    <i class="bi bi-arrow-left"></i>
+  </button>
+
+  <div class="categories">
+    <button
+      class="category"
+      *ngFor="let cat of filteredCategories"
+      (click)="onCategoryClick(cat)"
+      [ngClass]="{'selected': selectedCategory === cat}"
+      type="button">
+      <img [src]="cat.image" [alt]="cat.name"/>
+      <div class="category-name">{{ cat.name }}</div>
+    </button>
+  </div>
+
+  <button class="arrow-btn" (click)="onRightButtonClick()">
+    <i class="bi bi-arrow-right"></i>
+  </button>
+</div>

@@ -19,7 +19,7 @@
   margin: 40px auto 24px auto;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 4px;
   justify-content: center;
   flex-wrap: nowrap;
 }
@@ -33,11 +33,17 @@
 }
 
 .flaga {
-  width: 54px;
-  height: 36px;
+  width: 50px;
+  height: 46px;
   object-fit: cover;
-  border-radius: 6px;
-  margin-right: 10px;
+  border-radius: 8px;
+}
+
+.firmy {
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
 }
 
 .search-panel input {
@@ -147,39 +153,38 @@
 }
 
 .lupa-btn {
-  width: 50px;
-  height: 50px;
+  background: #fff;
+  cursor: pointer;
+  justify-content: center;
+  display: inline-flex;
+  width: 10px;
+  height: 40px;
+  margin: 16px;
+  border: #ffffff;
+}
+
+.mapa-btn,
+.firmy-btn {
   background: #fff;
   border: none;
-  border-radius: 50%;
-  display: flex;
+  border-radius: 12px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  margin-left: 8px;
+  padding: 3px;
+  margin: 0 3px;
   cursor: pointer;
+
 }
 
-.lupa-btn img {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
+/*.lupa-btn img {*/
+/*  width: 50px;*/
+/*  height: 30px;*/
+/*  object-fit: cover;*/
+/*}*/
 
-.mapa-btn {
-  width: 50px;
-  height: 50px;
-  background: #fff;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  margin-left: 0;
-  cursor: pointer;
-}
-
-.mapa-btn i {
+.mapa-btn i,
+.firmy-btn i{
   font-size: 1.8rem;
 }
+

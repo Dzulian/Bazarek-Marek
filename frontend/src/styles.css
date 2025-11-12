@@ -10,7 +10,39 @@ body {
 @tailwind components;
 @tailwind utilities;
 
+/* GLOBAL: Logo “bazarek marek” – bazowy stan + hover glow */
 
+.logo-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  margin: 0 auto 20px auto;
+}
+
+.header {
+  font-family: Montserrat, sans-serif;
+  margin: 24px 8px 0 0;
+  font-size: 30px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-shadow: 0 4px 16px rgba(23, 23, 23, 0.47);
+}
+
+.header:hover {
+  color: #5a7cff;
+}
+
+.logo-link.header-hover:hover .header,
+.logo-link.header-hover:focus-visible .header {
+  transform: translateY(-1px);
+}
+
+/* Dla dostępności pod klawiaturę */
+.logo-link.header-hover:focus-visible {
+  outline: 2px solid rgba(79,124,255,0.35);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
 
 
 /* You can add global styles to this file, and also import other style files */
