@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 
+
 export interface Review {
   id: number;
   firm_id: string;
@@ -25,5 +26,9 @@ export class ReviewsService {
 
   add(firmId: string, payload: { author: string; rating: number; comment: string; }): Observable<Review> {
     return this.http.post<Review>(`${this.base}/firms/${firmId}/reviews`, payload);
+  }
+
+  delete(firmId: string, reviewId: number): Observable<any> {
+    return this.http.delete(`${this.base}/firms/${firmId}/reviews/${reviewId}`);
   }
 }

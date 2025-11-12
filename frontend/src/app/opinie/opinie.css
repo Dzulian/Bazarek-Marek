@@ -117,3 +117,29 @@ button[type="submit"]:disabled {
   font-style: italic;
   color: #444;
 }
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #b71c1c;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 4px;
+  text-decoration: underline;
+}
+
+.delete-btn:hover {
+  color: #f44336;
+}
+
+.success {
+  color: #2e7d32;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.error {
+  color: #c62828;
+  margin-top: 10px;
+  font-weight: 500;
+}

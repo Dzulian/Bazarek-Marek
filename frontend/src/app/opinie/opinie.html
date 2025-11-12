@@ -21,6 +21,8 @@
     </textarea>
 
     <button type="submit" [disabled]="f.invalid || pending">Dodaj opinię</button>
+    <p *ngIf="success" class="success">{{ success }}</p>
+    <p *ngIf="error" class="error">{{ error }}</p>
   </form>
 
   <p *ngIf="loading">Ładowanie…</p>
@@ -31,6 +33,8 @@
       <strong>{{ r.author }}</strong> — {{ r.rating }}/5
       <div class="komentarz">{{ r.comment }}</div>
       <div class="text-xs text-gray-500">{{ r.created_at | date:'short' }}</div>
+
+      <button type="button" (click)="remove(r)" class="delete-btn">Usuń</button>
     </li>
   </ul>
   <ng-template #empty>
